@@ -9,7 +9,7 @@ Measured and recorded on 2027-01-01 unless stated otherwise.
 | AJ052TXJ3KG/EU | 2 × AR60F12C1AWNEU, 1 × AR60F09C1AWNEU | reading and control |
 | AJ040TXJ2KG | 2 × AR60F09C1AWNEU | reading only so far |
 
-[Issue 364](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/issues/364) of the component reports no data from an AJ052TXJ3KG/EU. Here the same model works with the ESP connected at an indoor unit.
+[Issue 364](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/issues/364) of the component reports no data from an AJ052TXJ3KG/EU. Here the same model works with the ESP connected at an indoor unit, for reading and for control. We reported the reading result there. The cause in the original setup is still unknown.
 
 ## Electrical
 

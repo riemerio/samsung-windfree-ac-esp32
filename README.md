@@ -181,6 +181,29 @@ Keep SmartThings as a fallback for a week or two. When you are happy, move your 
 
 **Never publish raw logs.** They contain the serial number of the outdoor unit and the Wi-Fi MAC addresses of the indoor units. Run `tools/anonymize.js` first. Compiled firmware contains your Thread key and API key.
 
+## Similar projects
+
+We found no other build that connects this bus over Thread (searched January 2027). These come close:
+
+| Project | What is different |
+|---|---|
+| [esphome_samsung_hvac_bus](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus) | The component used here. Its documentation uses an M5Stack ATOM Lite, which connects over Wi-Fi |
+| [ha-samsung-hvac-bus](https://github.com/GeneralTgul/ha-samsung-hvac-bus) | Home Assistant integration without an ESP. Uses an Elfin EW11 RS485 to Wi-Fi bridge. [Guide in German](https://www.simon42.com/samsung-klimaanlage-lokal-home-assistant/) |
+| [nasactl](https://github.com/paolostivanin/nasactl) | Another ESPHome component for the same protocol, mainly for Samsung heat pumps (EHS) |
+
+We have not tested the last two.
+
+## Related questions upstream
+
+| Thread | What we can add |
+|---|---|
+| [Issue 364](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/issues/364): no data from an AJ052TXJ3KG/EU | The same model works here, connected at an indoor unit. Reading and control both work. The original setup in that issue is still unsolved |
+| [Discussion 348](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/discussions/348): which address is which room? | Switch one unit at a time and watch the log, see step 4 |
+| [Discussion 385](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/discussions/385): can the Samsung Wi-Fi stay connected? | Yes here: SmartThings and the ESP worked side by side (NASA protocol, built-in Wi-Fi). The thread reports problems on an older non-NASA system |
+| [Discussion 424](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/discussions/424): how good are the power values? | 2 to 7 % below a separate meter here, see [details](docs/details.md#power-reading-compared-with-a-meter) |
+| [Discussion 357](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/discussions/357): fan jumps to auto when the mode changes | Same component behaviour, no fix here |
+| [Issue 418](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/issues/418): room temperature freezes after switching off | Open upstream. We have not checked it here |
+
 ## Credits
 
 - [esphome_samsung_hvac_bus](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus) (MIT) does the real work of speaking Samsung's protocol.
