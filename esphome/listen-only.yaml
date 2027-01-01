@@ -1,0 +1,43 @@
+# Samsung F1/F2 bus, LISTEN ONLY. ESP32-H2 Super Mini + M5Stack ATOMIC RS485 Base (A131).
+# Cannot transmit: the UART has no TX pin, and GPIO10 (Base "19 Tx") is held HIGH = receive.
+# Wiring: 3V3-3V3, GND-GND, GPIO10-"19 Tx", GPIO11-"22 Rx". Leave 5V open while on USB.
+esphome:
+  name: samsung-listen
+  friendly_name: Samsung Listen
+
+esp32:
+  board: esp32-h2-devkitm-1
+  variant: esp32h2
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: VERBOSE          # also shows discarded bytes
+  tx_buffer_size: 2048
+
+external_components:
+  - source: github://omerfaruk-aran/esphome_samsung_hvac_bus@d401dfa452448d55f9a706eb707455e55197c305
+    components: [samsung_ac]
+
+switch:
+  - platform: gpio
+    id: base_receive
+    pin: GPIO10
+    internal: true
+    restore_mode: ALWAYS_ON
+
+uart:
+  id: bus
+  rx_pin: GPIO11
+  rx_buffer_size: 4096
+  baud_rate: 9600
+  parity: EVEN
+  data_bits: 8
+  stop_bits: 1
+
+samsung_ac:
+  debug_log_messages: false   # raw frames only: heavy text output caused gaps
+  debug_log_messages_raw: true
+  devices: []

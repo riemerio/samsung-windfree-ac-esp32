@@ -1,0 +1,96 @@
+# Samsung multi-split AC on the F1/F2 bus, controlled locally over Thread. No Wi-Fi, no cloud.
+# ESP32-H2 Super Mini + M5Stack ATOMIC RS485 Base (A131). Wiring: see docs/img/wiring.svg
+# Transmits on the bus only when something is changed in Home Assistant.
+# Before you flash: fill in secrets.yaml and check the addresses under "devices".
+substitutions:
+  name: samsung-ac
+  friendly_name: Samsung AC
+  unit_1: Room 1
+  unit_2: Room 2
+  unit_3: Room 3
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-h2-devkitm-1
+  variant: esp32h2
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: DEBUG
+
+network:
+  enable_ipv6: true
+
+openthread:
+  device_type: FTD            # always powered, so it also works as a Thread router
+  tlv: !secret thread_tlv
+
+api:
+  encryption:
+    key: !secret samsung_ac_api_key
+
+ota:
+  - platform: esphome
+    encryption:               # uses the API key
+
+external_components:
+  - source: github://omerfaruk-aran/esphome_samsung_hvac_bus@d401dfa452448d55f9a706eb707455e55197c305
+    components: [samsung_ac]
+
+uart:
+  tx_pin: GPIO10
+  rx_pin: GPIO11
+  rx_buffer_size: 4096
+  baud_rate: 9600
+  parity: EVEN
+  data_bits: 8
+  stop_bits: 1
+
+samsung_ac:
+  capabilities:
+    fan_modes: true
+    turbo_mode: true
+    fan_mode_medium: true
+    vertical_swing: true
+    horizontal_swing: true
+    hvac_action: true
+    presets:
+      sleep: true
+      quiet: true
+      fast: true
+      windfree: true
+  devices:                    # one block per indoor unit; delete or add blocks to match your system
+    - address: "20.00.00"
+      climate: { name: "${unit_1}" }
+      room_humidity: { name: "${unit_1} humidity" }
+    - address: "20.00.01"
+      climate: { name: "${unit_2}" }
+      room_humidity: { name: "${unit_2} humidity" }
+    - address: "20.00.02"
+      climate: { name: "${unit_3}" }
+      room_humidity: { name: "${unit_3} humidity" }
+    - address: "10.00.00"     # outdoor unit
+      error_code: { name: "Error code" }
+      outdoor_temperature: { name: "Outdoor temperature" }
+      outdoor_instantaneous_power: { name: "Power" }
+      outdoor_cumulative_energy: { name: "Energy" }
+      outdoor_operation_odu_mode: { name: "Outdoor unit state" }
+
+text_sensor:
+  - platform: openthread_info
+    role: { name: "Thread role" }
+    ip_address: { name: "Thread address" }
+
+sensor:
+  - platform: uptime
+    name: "Uptime"
+
+button:
+  - platform: restart
+    name: "Restart"
