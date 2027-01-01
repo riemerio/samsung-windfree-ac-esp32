@@ -187,4 +187,8 @@ Keep SmartThings as a fallback for a week or two. When you are happy, move your 
 - The 12 V pins were found by users in [discussion 39](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/discussions/39) of that project.
 - [ESPHome](https://esphome.io) provides Thread, the Home Assistant connection and updates.
 
-Not affiliated with Samsung, M5Stack or Espressif. Licence: [MIT](LICENSE).
+Not affiliated with Samsung, M5Stack or Espressif.
+
+## Licence
+
+Everything in this repository is under the [MIT licence](LICENSE). The firmware you build also contains other projects, including GPLv3 code from ESPHome. See [THIRD_PARTY.md](THIRD_PARTY.md) for the list and for what applies if you share a compiled firmware.
