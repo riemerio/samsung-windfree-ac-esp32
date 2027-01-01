@@ -189,9 +189,10 @@ We found no other build that connects this bus over Thread (searched January 202
 |---|---|
 | [esphome_samsung_hvac_bus](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus) | The component used here. Its documentation uses an M5Stack ATOM Lite, which connects over Wi-Fi |
 | [ha-samsung-hvac-bus](https://github.com/GeneralTgul/ha-samsung-hvac-bus) | Home Assistant integration without an ESP. Uses an Elfin EW11 RS485 to Wi-Fi bridge. [Guide in German](https://www.simon42.com/samsung-klimaanlage-lokal-home-assistant/) |
+| [LocalThings](https://github.com/mbillow/localthings) | Home Assistant integration that uses the built-in Wi-Fi of the units. No wiring and no extra hardware |
 | [nasactl](https://github.com/paolostivanin/nasactl) | Another ESPHome component for the same protocol, mainly for Samsung heat pumps (EHS) |
 
-We have not tested the last two.
+We have only tested the first one.
 
 ## Related questions upstream
 
