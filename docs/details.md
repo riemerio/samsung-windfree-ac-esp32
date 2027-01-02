@@ -60,6 +60,20 @@ With this configuration the component transmits only when a command arrives. It 
 
 The outdoor unit state shows `OP_SAFETY` for a bit over two minutes after a start, then `OP_NORMAL`. Seen twice, with error code 0 both times.
 
+## Commands without effect
+
+Commands without effect on one AR60F unit (2027-01-02). The unit kept its old state and reported no error:
+
+| Command | Situation |
+|---|---|
+| mode auto | sent once while in fan-only mode |
+| fan auto | in fan-only mode, sent twice |
+| WindFree | in heat mode. It works in cool mode |
+| fan Turbo, medium, high | while the Quiet preset was active |
+| fan high | while WindFree was active |
+
+We do not know yet whether the unit refuses these or the commands got lost.
+
 ## Power reading compared with a meter
 
 One heating run on the AJ052TXJ3KG/EU, one indoor unit on. The meter is a separate energy meter for the same system.

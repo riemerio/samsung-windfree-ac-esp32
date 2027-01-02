@@ -43,7 +43,9 @@ On our two-unit system, SmartThings did offer power values. Which data you get s
 | Fan speed | one change tested (medium) |
 | Power from the indoor unit | works, 12.42 V measured under load |
 | Encrypted updates over Thread | works |
-| Swing, WindFree, cooling, dry mode | in the config, **not tested yet** |
+| Cooling, dry and fan-only mode, swing (all four settings), Quiet, WindFree in cool mode | works, tested on one indoor unit: it reported each change back |
+| Mode auto | **no effect** in the one test so far |
+| Sleep and Fast presets | not tested yet |
 | Long-term stability | **not known yet** |
 
 ## What you need
@@ -169,6 +171,7 @@ Keep SmartThings as a fallback for a week or two. When you are happy, move your 
 | Does not join Thread | Test it close to the border router. Check `thread_tlv` |
 | Found by Home Assistant but not reachable | Your Home Assistant host needs an IPv6 route to the Thread network |
 | Target, fan or swing empty or wrong after a restart | Normal for up to about two minutes, until each unit has reported. Let automations wait |
+| A command has no effect | Some combinations did nothing here, for example WindFree in heat mode or a fan speed while Quiet is active. See [details](docs/details.md#commands-without-effect) |
 | Fan jumps to auto | Changing the mode from Home Assistant also sets the fan to auto. The component works that way |
 | Addresses `20.ff.ff` or `ff.ff.ff` | Seen only while the system starts after power-on. Ignore them |
 
